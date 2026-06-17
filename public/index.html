@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Constructor PAES GPT</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f7f8;color:#17202a;min-height:100vh}
+header{background:#fff;border-bottom:1px solid #dde2e7;padding:16px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.logo{width:38px;height:38px;background:#1D9E75;color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+h1{font-size:19px;font-weight:700}.badge{font-size:12px;background:#eef2ff;color:#3341a0;border-radius:999px;padding:4px 9px}
+.wrap{max-width:1120px;margin:24px auto;padding:0 16px}.card{background:#fff;border:1px solid #dfe4ea;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h2{font-size:16px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+label{display:block;font-size:12px;font-weight:800;color:#5b6673;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+select,input,textarea{width:100%;border:1px solid #cfd6dd;border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:#17202a;outline:none}
+select:focus,input:focus,textarea:focus{border-color:#1D9E75;box-shadow:0 0 0 3px rgba(29,158,117,.12)}textarea{min-height:84px;resize:vertical;line-height:1.5}.drop{border:2px dashed #cbd3da;border-radius:12px;padding:24px;text-align:center;background:#fafafa;cursor:pointer;transition:.15s}.drop:hover,.drop.drag{background:#effaf5;border-color:#1D9E75}.drop p{color:#667085;font-size:14px}.drop strong{color:#17202a}.filelist{margin-top:10px}.file{display:flex;align-items:center;gap:8px;border:1px solid #b8e8d4;background:#f0faf5;color:#0F6E56;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:7px}.file span:nth-child(2){flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rm{cursor:pointer;color:#9aa4af}.rm:hover{color:#c0392b}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;background:#1D9E75;color:#fff}.btn:hover{background:#0F6E56}.btn:disabled{background:#aeb6bf;cursor:not-allowed}.btn2{background:#fff;color:#1D9E75;border:1px solid #1D9E75}.btn2:hover{background:#effaf5}.status{display:none;margin:12px 0;background:#fff8e1;border-left:4px solid #f3a712;border-radius:8px;padding:12px;font-size:14px;color:#665200}.err{background:#fff0f0;border-left-color:#d64545;color:#8a1f1f}.ok{background:#eefaf4;border-left-color:#1D9E75;color:#0F6E56}.spin{display:inline-block;width:15px;height:15px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes rot{to{transform:rotate(360deg)}}
+.item{background:#fff;border:1px solid #dfe4ea;border-radius:14px;margin-bottom:16px;overflow:hidden}.itemHead{padding:16px;border-bottom:1px solid #eef1f4}.itemTitle{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.itemTitle strong{font-size:17px;color:#0F6E56}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;border:1px solid #e5e7eb;background:#f7f8fa;padding:4px 9px;border-radius:999px;color:#4b5563}.body{padding:16px}.enun{font-size:15px;line-height:1.8;margin-bottom:12px}.formulaBox{background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:8px 10px;margin:8px 0;overflow-x:auto}.visual{border:1px solid #e3e8ee;border-radius:10px;padding:10px;margin:12px 0;background:#fbfcfd}.visualTitle{font-weight:800;margin-bottom:8px}table{border-collapse:collapse;margin:8px 0;background:#fff}th,td{border:1px solid #cfd6dd;padding:8px 11px;text-align:left;font-size:14px}th{background:#f2f4f7}.svgBox svg{max-width:100%;height:auto}.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}.opt{border:1px solid #e1e7ed;border-radius:10px;padding:10px 12px;display:flex;gap:10px;line-height:1.55}.opt .letter{font-weight:800;color:#667085;min-width:22px}.opt.correct{border-color:#1D9E75;background:#f0faf5}.teacher{background:#f7fbff;border-left:4px solid #2176bd;border-radius:8px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6}.teacher strong{color:#111827}.hidden{display:none}.empty{text-align:center;color:#98a2b3;padding:44px 12px}.empty div{font-size:38px;margin-bottom:8px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.small{font-size:12px;color:#667085;line-height:1.45}.pill{font-size:12px;font-weight:800;color:#fff;background:#1D9E75;border-radius:999px;padding:4px 9px}
+@media(max-width:760px){.grid,.grid2{grid-template-columns:1fr}.actions{flex-direction:column}.btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">📘</div>
+  <div><h1>Constructor PAES GPT</h1><div class="small">Genera ítems, tablas, SVG, Word docente, Word estudiante y HTML interactivo</div></div>
+  <span class="badge">LaTeX + DOCX</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="topbar"><h2>1. Configuración de la evaluación</h2><span class="pill">Todas las asignaturas PAES</span></div>
+    <div class="grid">
+      <div><label>Asignatura</label><select id="asignatura"><option>Matemática M1</option><option>Matemática M2</option><option>Competencia Lectora</option><option>Ciencias Biología</option><option>Ciencias Física</option><option>Ciencias Química</option><option>Historia y Ciencias Sociales</option></select></div>
+      <div><label>Eje / tema</label><input id="eje" placeholder="Ej: Álgebra y funciones, comprensión inferencial..." /></div>
+      <div><label>Habilidad</label><input id="habilidad" placeholder="Ej: Representar, interpretar, evaluar..." /></div>
+      <div><label>Cantidad</label><select id="cantidad"><option>2</option><option>3</option><option selected>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
+      <div><label>Dificultad</label><select id="dificultad"><option selected>Mixta</option><option>Fácil</option><option>Media</option><option>Difícil</option></select></div>
+      <div><label>Apoyo visual</label><select id="visuales"><option selected>Según necesidad pedagógica</option><option>Sin apoyos visuales</option><option>Incluir tablas</option><option>Incluir gráficos SVG</option><option>Incluir figuras SVG</option><option>Incluir tablas y gráficos</option></select></div>
+    </div>
+    <div style="margin-top:12px"><label>Instrucción adicional</label><textarea id="extra" placeholder="Ej: 2 preguntas con tabla, 1 con gráfico; evitar cálculos largos; nivel IV medio..."></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2>2. PDFs de referencia opcionales</h2>
+    <div class="drop" id="drop"><div style="font-size:30px;margin-bottom:6px">📄</div><p><strong>Arrastra PDFs aquí</strong> o haz clic para seleccionar</p><p style="font-size:12px;margin-top:4px">Máximo recomendado: 5 PDFs por generación</p><input type="file" id="fileInput" accept="application/pdf,.pdf" multiple style="display:none" /></div>
+    <div class="filelist" id="fileList"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="generateBtn">✨ Generar evaluación PAES</button>
+    <button class="btn btn2" id="teacherBtn" disabled>⬇️ Word docente</button>
+    <button class="btn btn2" id="studentBtn" disabled>⬇️ Word estudiante</button>
+    <button class="btn btn2" id="htmlBtn" disabled>⬇️ HTML interactivo</button>
+    <button class="btn btn2" id="jsonBtn" disabled>⬇️ JSON</button>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <div id="output" class="empty"><div>📋</div><p>Los ítems aparecerán aquí.</p></div>
+</div>
+
+<script>
+const files = [];
+let DATA = null;
+
+const $ = (id) => document.getElementById(id);
+const drop = $('drop');
+const fileInput = $('fileInput');
+
+drop.addEventListener('click', () => fileInput.click());
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
+drop.addEventListener('drop', e => {
+  e.preventDefault(); drop.classList.remove('drag');
+  [...e.dataTransfer.files].filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')).forEach(addFile);
+});
+fileInput.addEventListener('change', e => [...e.target.files].forEach(addFile));
+
+$('generateBtn').addEventListener('click', generate);
+$('teacherBtn').addEventListener('click', () => downloadDocx('teacher'));
+$('studentBtn').addEventListener('click', () => downloadDocx('student'));
+$('htmlBtn').addEventListener('click', downloadInteractiveHtml);
+$('jsonBtn').addEventListener('click', downloadJson);
+
+function addFile(f){
+  if(files.length >= 5){ alert('Máximo recomendado: 5 PDFs.'); return; }
+  if(files.some(x => x.name === f.name && x.size === f.size)) return;
+  files.push(f); renderFiles();
+}
+function removeFile(i){ files.splice(i,1); renderFiles(); }
+function renderFiles(){
+  $('fileList').innerHTML = files.map((f,i)=>`<div class="file"><span>📄</span><span>${escapeHtml(f.name)} <small>(${Math.round(f.size/1024)} KB)</small></span><span class="rm" onclick="removeFile(${i})">✕</span></div>`).join('');
+}
+function fileToBase64(file){
+  return new Promise((resolve,reject)=>{ const r = new FileReader(); r.onload=()=>resolve(r.result.split(',')[1]); r.onerror=reject; r.readAsDataURL(file); });
+}
+function setStatus(msg, type='info'){
+  const el = $('status'); el.style.display = msg ? 'block' : 'none';
+  el.className = 'status ' + (type === 'error' ? 'err' : type === 'ok' ? 'ok' : ''); el.innerHTML = msg;
+}
+function escapeHtml(s=''){
+  return String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+}
+function safeFileName(s){ return String(s || 'evaluacion').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').toLowerCase(); }
+
+function normalizeData(d){
+  if(!d.items) d.items = [];
+  d.items.forEach((it, idx) => {
+    it.numero = it.numero || idx + 1;
+    it.formulas_enunciado = Array.isArray(it.formulas_enunciado) ? it.formulas_enunciado : [];
+    it.formulas_solucion = Array.isArray(it.formulas_solucion) ? it.formulas_solucion : [];
+    it.alternativas = Array.isArray(it.alternativas) ? it.alternativas : [];
+    it.visual = it.visual || {tipo:'ninguno',titulo:'',descripcion:'',svg:'',tabla:{encabezados:[],filas:[]}};
+    it.visual.tabla = it.visual.tabla || {encabezados:[],filas:[]};
+    it.control_calidad = it.control_calidad || {unica_clave:false,distractores_plausibles:false,originalidad:'',observaciones:''};
+  });
+  return d;
+}
+
+async function generate(){
+  const btn = $('generateBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Generando...';
+  setStatus('⏳ Generando ítems y validando estructura. Prueba primero con 2 a 5 preguntas.', 'info');
+  $('output').innerHTML = '';
+  DATA = null; toggleDownloads(false);
+
+  try{
+    const filePayload = [];
+    for(const f of files){ filePayload.push({ name: f.name, mime: f.type || 'application/pdf', data: await fileToBase64(f) }); }
+    const payload = {
+      config: {
+        asignatura: $('asignatura').value,
+        eje: $('eje').value,
+        habilidad: $('habilidad').value,
+        cantidad: Number($('cantidad').value),
+        dificultad: $('dificultad').value,
+        visuales: $('visuales').value,
+        extra: $('extra').value
+      },
+      files: filePayload
+    };
+    const resp = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    const text = await resp.text();
+    let data;
+    try { data = JSON.parse(text); } catch { data = { error: text || 'Respuesta no JSON' }; }
+    if(!resp.ok){ throw new Error(data.error || `Error HTTP ${resp.status}`); }
+    DATA = normalizeData(data);
+    render(DATA);
+    toggleDownloads(true);
+    setStatus('✅ Evaluación generada. Revisa la calidad y descarga las versiones.', 'ok');
+  }catch(err){
+    setStatus(`❌ ${escapeHtml(err.message)}<br><small>Revisa F12 → Network → /api/generate → Response si necesitas más detalle.</small>`, 'error');
+    $('output').innerHTML = '<div class="empty"><div>⚠️</div><p>No se pudo generar la evaluación.</p></div>';
+  }finally{
+    btn.disabled = false; btn.innerHTML = '✨ Generar evaluación PAES';
+  }
+}
+function toggleDownloads(on){ ['teacherBtn','studentBtn','htmlBtn','jsonBtn'].forEach(id => $(id).disabled = !on); }
+
+function render(data){
+  const out = $('output');
+  if(!data.items.length){ out.innerHTML = '<div class="empty"><div>⚠️</div><p>La respuesta no trajo ítems.</p></div>'; return; }
+  out.className = '';
+  out.innerHTML = data.items.map(item => renderItem(item, true)).join('');
+  if(window.MathJax?.typesetPromise) MathJax.typesetPromise([out]).catch(()=>{});
+}
+function renderItem(item, teacher=false){
+  return `<div class="item">
+    <div class="itemHead">
+      <div class="itemTitle"><strong>Ítem ${item.numero}</strong><span class="chip">${escapeHtml(item.dificultad)}</span></div>
+      <div class="chips"><span class="chip">${escapeHtml(item.asignatura)}</span><span class="chip">Eje: ${escapeHtml(item.eje)}</span><span class="chip">Habilidad: ${escapeHtml(item.habilidad)}</span><span class="chip">Contenido: ${escapeHtml(item.contenido)}</span></div>
+    </div>
+    <div class="body">
+      <div class="enun">${item.enunciado}</div>
+      ${(item.formulas_enunciado||[]).map(f=>`<div class="formulaBox">\\[${escapeHtml(f)}\\]</div>`).join('')}
+      ${renderVisual(item.visual)}
+      <div class="opts">${(item.alternativas||[]).map(a=>`<div class="opt ${teacher && a.es_clave ? 'correct':''}"><span class="letter">${a.letra})</span><span>${a.texto}</span></div>`).join('')}</div>
+      ${teacher ? renderTeacher(item) : ''}
+    </div>
+  </div>`;
+}
+function renderVisual(v){
+  if(!v || v.tipo === 'ninguno') return '';
+  let inner = '';
+  if(v.tipo === 'tabla'){
+    const h = v.tabla?.encabezados || [];
+    const rows = v.tabla?.filas || [];
+    inner = `<table><thead><tr>${h.map(x=>`<th>${escapeHtml(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }else if((v.tipo === 'grafico_svg' || v.tipo === 'figura_svg') && v.svg){
+    inner = `<div class="svgBox">${v.svg}</div>`;
+  }else{
+    inner = `<p>${escapeHtml(v.descripcion || '')}</p>`;
+  }
+  return `<div class="visual"><div class="visualTitle">${escapeHtml(v.titulo || 'Apoyo visual')}</div>${inner}${v.descripcion ? `<p class="small">${escapeHtml(v.descripcion)}</p>`:''}</div>`;
+}
+function renderTeacher(item){
+  return `<div class="teacher"><p><strong>Clave:</strong> ${escapeHtml(item.clave)}</p><p><strong>Objetivo evaluativo:</strong> ${escapeHtml(item.objetivo_evaluativo)}</p><p><strong>Solución:</strong> ${item.solucion_paso_a_paso}</p>${(item.formulas_solucion||[]).map(f=>`<div class="formulaBox">\\[${escapeHtml(f)}\\]</div>`).join('')}<p><strong>Distractores:</strong></p>${(item.alternativas||[]).map(a=>`<p><strong>${a.letra} ${a.es_clave?'(clave)':'(distractor)'}:</strong> ${escapeHtml(a.justificacion)} ${a.error_tipico ? `<em>Error típico: ${escapeHtml(a.error_tipico)}</em>`:''}</p>`).join('')}<p><strong>Validez PAES:</strong> ${escapeHtml(item.validez_paes)}</p><p><strong>Control de calidad:</strong> clave única: ${item.control_calidad.unica_clave?'sí':'no'}; distractores plausibles: ${item.control_calidad.distractores_plausibles?'sí':'no'}; originalidad: ${escapeHtml(item.control_calidad.originalidad)}. ${escapeHtml(item.control_calidad.observaciones)}</p></div>`;
+}
+
+async function mathLatexToPng(latex){
+  await MathJax.startup.promise;
+  const node = await MathJax.tex2svgPromise(latex, { display: true });
+  const svg = node.querySelector('svg');
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  return svgToPng(svg.outerHTML, 900, 220);
+}
+function svgToPng(svgText, maxW=900, maxH=500){
+  return new Promise((resolve,reject)=>{
+    const blob = new Blob([svgText], {type:'image/svg+xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const scale = Math.min(maxW / img.width, maxH / img.height, 1.5);
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+        canvas.toBlob(b => { URL.revokeObjectURL(url); if(!b) reject(new Error('No se pudo convertir SVG a PNG')); else b.arrayBuffer().then(ab => resolve({data:new Uint8Array(ab), width:w, height:h})); }, 'image/png');
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('SVG inválido')); };
+    img.src = url;
+  });
+}
+
+function textRuns(text, opts={}){ return [new docx.TextRun({ text: String(text || ''), ...opts })]; }
+function para(text='', opts={}){ return new docx.Paragraph({ children: textRuns(text, opts) }); }
+function heading(text){ return new docx.Paragraph({ children:[new docx.TextRun({ text, bold:true, size:28 })], spacing:{ after:180 } }); }
+function subheading(text){ return new docx.Paragraph({ children:[new docx.TextRun({ text, bold:true, size:24 })], spacing:{ before:140, after:80 } }); }
+function bullet(text){ return new docx.Paragraph({ text: String(text || ''), bullet:{ level:0 } }); }
+function docTable(tab){
+  const headers = tab?.encabezados || [];
+  const rows = tab?.filas || [];
+  const all = [headers, ...rows].filter(r => r.length);
+  if(!all.length) return null;
+  return new docx.Table({
+    width:{ size:100, type:docx.WidthType.PERCENTAGE },
+    rows: all.map((row,ri)=> new docx.TableRow({ children: row.map(cell => new docx.TableCell({ children:[new docx.Paragraph({ children:[new docx.TextRun({ text:String(cell), bold:ri===0 })] })], margins:{top:100,bottom:100,left:120,right:120} })) }))
+  });
+}
+async function visualDocx(v){
+  const blocks = [];
+  if(!v || v.tipo === 'ninguno') return blocks;
+  blocks.push(subheading(v.titulo || 'Apoyo visual'));
+  if(v.tipo === 'tabla'){
+    const t = docTable(v.tabla); if(t) blocks.push(t);
+  }else if((v.tipo === 'grafico_svg' || v.tipo === 'figura_svg') && v.svg){
+    try{
+      const img = await svgToPng(v.svg, 560, 360);
+      blocks.push(new docx.Paragraph({ children:[new docx.ImageRun({ data: img.data, transformation:{ width: Math.min(img.width, 520), height: Math.min(img.height, 330) } })] }));
+    }catch(e){ blocks.push(para('[No se pudo convertir el SVG. Descripción: ' + (v.descripcion || '') + ']')); }
+  }else if(v.descripcion){ blocks.push(para(v.descripcion)); }
+  if(v.descripcion) blocks.push(para('Descripción: ' + v.descripcion, { italics:true, size:20 }));
+  return blocks;
+}
+async function formulaBlocks(formulas){
+  const blocks = [];
+  for(const f of (formulas || [])){
+    try{
+      const img = await mathLatexToPng(f);
+      blocks.push(new docx.Paragraph({ children:[new docx.ImageRun({ data: img.data, transformation:{ width: Math.min(img.width, 500), height: Math.min(img.height, 140) } })] }));
+    }catch(e){ blocks.push(para(f)); }
+  }
+  return blocks;
+}
+async function itemDocxBlocks(item, mode){
+  const teacher = mode === 'teacher';
+  const blocks = [];
+  blocks.push(subheading(`Ítem ${item.numero} — ${item.dificultad}`));
+  if(teacher){
+    blocks.push(para(`Asignatura: ${item.asignatura}`)); blocks.push(para(`Eje: ${item.eje}`)); blocks.push(para(`Contenido: ${item.contenido}`)); blocks.push(para(`Habilidad: ${item.habilidad}`)); blocks.push(para(`Objetivo evaluativo: ${item.objetivo_evaluativo}`));
+  }
+  blocks.push(para(stripMathMarkers(item.enunciado)));
+  blocks.push(...await formulaBlocks(item.formulas_enunciado));
+  blocks.push(...await visualDocx(item.visual));
+  for(const a of item.alternativas){ blocks.push(para(`${a.letra}) ${stripMathMarkers(a.texto)}`)); }
+  if(teacher){
+    blocks.push(subheading('Solucionario'));
+    blocks.push(para(`Clave: ${item.clave}`, { bold:true }));
+    blocks.push(para(stripMathMarkers(item.solucion_paso_a_paso)));
+    blocks.push(...await formulaBlocks(item.formulas_solucion));
+    blocks.push(subheading('Justificación de alternativas'));
+    for(const a of item.alternativas){ blocks.push(bullet(`${a.letra} ${a.es_clave ? '(clave)' : '(distractor)'}: ${a.justificacion}${a.error_tipico ? ' Error típico: ' + a.error_tipico : ''}`)); }
+    blocks.push(subheading('Validez PAES y control de calidad'));
+    blocks.push(para(item.validez_paes));
+    blocks.push(para(`Clave única: ${item.control_calidad.unica_clave ? 'Sí' : 'No'}. Distractores plausibles: ${item.control_calidad.distractores_plausibles ? 'Sí' : 'No'}. Originalidad: ${item.control_calidad.originalidad}. ${item.control_calidad.observaciones}`));
+  }
+  blocks.push(new docx.Paragraph({ children:[new docx.TextRun({ text:'', break:1 })] }));
+  return blocks;
+}
+function stripMathMarkers(s=''){
+  return String(s).replace(/\$\$/g,'').replace(/\$/g,'').replace(/\\\[/g,'').replace(/\\\]/g,'').replace(/\\\(/g,'').replace(/\\\)/g,'');
+}
+async function downloadDocx(mode){
+  if(!DATA) return;
+  if(!window.docx){ alert('No se cargó la librería DOCX. Revisa conexión a internet/CDN.'); return; }
+  setStatus('⏳ Preparando Word. Las fórmulas LaTeX y SVG se convertirán a imágenes...', 'info');
+  const btn = mode === 'teacher' ? $('teacherBtn') : $('studentBtn');
+  const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = '⏳ Preparando...';
+  try{
+    const children = [];
+    children.push(heading(`${DATA.titulo || 'Evaluación PAES'} — ${mode === 'teacher' ? 'Versión docente' : 'Versión estudiante'}`));
+    children.push(para(`Asignatura: ${DATA.asignatura || ''}`));
+    children.push(para(`Eje: ${DATA.eje || ''}`));
+    children.push(para(`Habilidad: ${DATA.habilidad || ''}`));
+    children.push(para(DATA.instrucciones_generales || 'Seleccione una alternativa para cada pregunta.'));
+    for(const item of DATA.items){ children.push(...await itemDocxBlocks(item, mode)); }
+    const doc = new docx.Document({ sections:[{ properties:{}, children }] });
+    const blob = await docx.Packer.toBlob(doc);
+    downloadBlob(blob, `${safeFileName(DATA.titulo)}_${mode === 'teacher' ? 'docente' : 'estudiante'}.docx`);
+    setStatus('✅ Word generado correctamente.', 'ok');
+  }catch(err){ setStatus('❌ Error generando Word: ' + escapeHtml(err.message), 'error'); }
+  finally{ btn.disabled = false; btn.innerHTML = old; }
+}
+function downloadBlob(blob, filename){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000); }
+function downloadJson(){ if(!DATA) return; downloadBlob(new Blob([JSON.stringify(DATA,null,2)], {type:'application/json'}), `${safeFileName(DATA.titulo)}.json`); }
+
+function downloadInteractiveHtml(){
+  if(!DATA) return;
+  const data = JSON.stringify(DATA).replace(/</g,'\\u003c');
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(DATA.titulo)}</title><script>window.MathJax={tex:{inlineMath:[["$","$"],["\\\\(","\\\\)"]],displayMath:[["$$","$$"],["\\\\[","\\\\]"]]},svg:{fontCache:"global"}};<\/script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"><\/script><style>body{font-family:system-ui;margin:24px;background:#f6f7f8;color:#17202a}.wrap{max-width:900px;margin:auto}.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}.opt{display:block;border:1px solid #ddd;border-radius:8px;padding:10px;margin:8px 0;cursor:pointer}.opt input{margin-right:8px}.ok{background:#f0faf5;border-color:#1D9E75}.bad{background:#fff0f0;border-color:#d64545}.fb{display:none;background:#f7fbff;border-left:4px solid #2176bd;padding:10px;margin-top:10px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:7px 10px}button{padding:12px 16px;border:0;border-radius:8px;background:#1D9E75;color:#fff;font-weight:700;cursor:pointer}.svgBox svg{max-width:100%;height:auto}</style></head><body><div class="wrap"><h1>${escapeHtml(DATA.titulo)}</h1><p>${escapeHtml(DATA.instrucciones_generales || '')}</p><div id="app"></div><button onclick="corregir()">Corregir</button><div id="res"></div></div><script>const DATA=${data};function esc(s){return String(s||'').replace(/[&<>\"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m]))}function visual(v){if(!v||v.tipo==='ninguno')return'';if(v.tipo==='tabla'){const h=v.tabla.encabezados||[],r=v.tabla.filas||[];return '<h4>'+esc(v.titulo)+'</h4><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}if(v.svg)return '<h4>'+esc(v.titulo)+'</h4><div class="svgBox">'+v.svg+'</div><p>'+esc(v.descripcion)+'</p>';return '<p>'+esc(v.descripcion)+'</p>'}document.getElementById('app').innerHTML=DATA.items.map((it,i)=>'<div class="card" id="card'+i+'"><h3>Ítem '+it.numero+'</h3><p>'+it.enunciado+'</p>'+it.formulas_enunciado.map(f=>'\\\\['+f+'\\\\]').join('')+visual(it.visual)+it.alternativas.map(a=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+a.letra+'">'+a.letra+') '+a.texto+'</label>').join('')+'<div class="fb" id="fb'+i+'"><b>Clave: '+it.clave+'</b><p>'+it.retroalimentacion_estudiante+'</p><p>'+it.solucion_paso_a_paso+'</p></div></div>').join('');function corregir(){let ok=0;DATA.items.forEach((it,i)=>{const sel=document.querySelector('input[name=q'+i+']:checked');const card=document.getElementById('card'+i);card.classList.remove('ok','bad');if(sel&&sel.value===it.clave){ok++;card.classList.add('ok')}else card.classList.add('bad');document.getElementById('fb'+i).style.display='block'});document.getElementById('res').innerHTML='<h2>Resultado: '+ok+'/'+DATA.items.length+'</h2>';if(window.MathJax)MathJax.typesetPromise()}if(window.MathJax)MathJax.typesetPromise();<\/script></body></html>`;
+  downloadBlob(new Blob([html], {type:'text/html;charset=utf-8'}), `${safeFileName(DATA.titulo)}_interactivo.html`);
+}
+</script>
+</body>
+</html>
